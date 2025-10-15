@@ -7,7 +7,7 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 ## quick start
 - **new to the toolkit?** read the [[coding-standards]] and [[command-architecture]] guides.
 - **running forecasts?** jump to the [[forecasting-tool]].
-- **need a demo?** start with the [[demo-overview]] and try the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/).
+- **need a demo?** start with the [[demo-overview]] and try the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit-ui/).
 
 ---
 
