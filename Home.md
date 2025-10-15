@@ -24,11 +24,11 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 - [[budget-analysis-tool]]
 - [[anomaly-detection-forecast-tool]]
 
-### demos
-- [[demo-overview]]
-- [[demo-scenarios]]
-- [[demo-tools]]
-- [[generate-series]]
+### interactive tools
+- [Home](https://fcontrepois.github.io/finops-toolkit/) - Main FinOps Toolkit interface
+- [Forecast Demo](https://fcontrepois.github.io/finops-toolkit/#forecast-demo) - Interactive forecasting with your data
+- [Tools](https://fcontrepois.github.io/finops-toolkit/#tools) - Available FinOps tools and capabilities
+- [Use Cases](https://fcontrepois.github.io/finops-toolkit/#use-cases) - Common FinOps scenarios and applications
 
 ---
 
