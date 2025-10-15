@@ -19,7 +19,10 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 - [[command-architecture]]
 
 ### tools
+- [[cost-and-usage-tool]]
 - [[forecasting-tool]]
+- [[budget-analysis-tool]]
+- [[anomaly-detection-forecast-tool]]
 
 ### demos
 - [[demo-overview]]
