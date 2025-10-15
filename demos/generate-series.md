@@ -1,6 +1,6 @@
 # generate series
 
-`generate_series.py` creates deterministic time series datasets for demos, tests, and regression suites. Output columns default to `PeriodStart` and `Cost`, making the CSVs drop-in compatible with `forecast_costs.py` and `forecast.py`.
+`generate_series.py` creates deterministic time series datasets for demos, tests, and regression suites. Output columns default to `PeriodStart` and `Cost`, making the CSVs drop-in compatible with `forecast.py`.
 
 ---
 
@@ -88,7 +88,7 @@ python demo/generate_series.py --pattern seasonal --granularity daily --periods 
 python demo/generate_series.py --pattern flat --granularity daily --periods 365 \
   --baseline 100 --noise 0.0 --out demo/input/daily_flat.csv
 
-python forecast_costs.py --input demo/input/daily_flat.csv \
+python forecast.py --input demo/input/daily_flat.csv \
   --date-column PeriodStart --value-column Cost --ensemble \
   > demo/out/daily_flat_forecasts.csv
 ```

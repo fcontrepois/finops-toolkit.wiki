@@ -73,7 +73,7 @@ Transform, filter, or enrich data streams.
 - enforce data validation.
 
 **examples**
-- `forecast_costs.py`
+- `forecast.py`
 - `anomaly_detection.py`
 - `cost_optimization.py`
 
@@ -117,17 +117,17 @@ Format results for humans or downstream systems.
 ### 1. linear pipeline
 ```bash
 python aws/cost_and_usage.py --granularity daily \
-| python forecast_costs.py --method sma \
+| python forecast.py --method sma \
 | python aws/anomaly_detection.py --threshold 20
 ```
 
 ### 2. parallel processing
 ```bash
 python aws/cost_and_usage.py --granularity daily --group SERVICE \
-| python forecast_costs.py --method sma > service_forecasts.csv &
+| python forecast.py --method sma > service_forecasts.csv &
 
 python aws/cost_and_usage.py --granularity daily --group ACCOUNT \
-| python forecast_costs.py --method es > account_forecasts.csv &
+| python forecast.py --method es > account_forecasts.csv &
 
 wait
 ```

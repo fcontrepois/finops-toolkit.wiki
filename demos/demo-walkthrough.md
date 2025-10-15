@@ -52,7 +52,7 @@ mkdir -p demo/input demo/out
 ```
 Narration: “I’m activating the environment, installing requirements, and preparing input/output folders.”
 
-Key tools: `generate_series.py`, `forecast_costs.py`, `plot_forecasts.py`.
+Key tools: `generate_series.py`, `forecast.py`, `plot_forecasts.py`.
 
 Important flags: `--date-column`, `--value-column`, `--sma-window`, `--es-alpha`, `--hw-*`, `--prophet-weekly-seasonality`, `--ensemble`.
 
@@ -75,9 +75,9 @@ python forecast.py \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_flat_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_forecasts.csv --output demo/out/daily_flat_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_forecasts.csv --output demo/out/daily_flat_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_forecasts.csv --output demo/out/daily_flat_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_flat_forecasts.csv demo/out/daily_flat_next_month.csv 30
+filter_forecast_horizon demo/out/daily_flat_forecasts.csv demo/out/daily_flat_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_flat_forecasts.csv demo/out/daily_flat_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_flat_next_month.csv \
   --date-column PeriodStart --value-column Cost \
@@ -113,9 +113,9 @@ python forecast.py --input demo/input/daily_growth.csv \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_growth_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_forecasts.csv --output demo/out/daily_growth_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_forecasts.csv --output demo/out/daily_growth_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_forecasts.csv --output demo/out/daily_growth_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_growth_forecasts.csv demo/out/daily_growth_next_month.csv 30
+filter_forecast_horizon demo/out/daily_growth_forecasts.csv demo/out/daily_growth_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_growth_forecasts.csv demo/out/daily_growth_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_growth_next_month.csv \
   --date-column PeriodStart --value-column Cost \
@@ -145,16 +145,15 @@ Narration: “Introduce bounded volatility—occasional spikes up to ten percent
 python demo/generate_series.py --pattern flat --granularity daily --periods 365 \
   --baseline 100 --noise 0.0 --out demo/input/daily_flat_10_base.csv
 
-python demo/add_spikes.py --input demo/input/daily_flat_10_base.csv \
-  --output demo/input/daily_flat_spikes_10.csv --max-pct 0.10 --prob 0.05
+add_spikes demo/input/daily_flat_10_base.csv demo/input/daily_flat_spikes_10.csv 0.10 0.05
 
 python forecast.py --input demo/input/daily_flat_spikes_10.csv \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_flat_spikes_10_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_10_forecasts.csv --output demo/out/daily_flat_spikes_10_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_10_forecasts.csv --output demo/out/daily_flat_spikes_10_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_10_forecasts.csv --output demo/out/daily_flat_spikes_10_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_flat_spikes_10_forecasts.csv demo/out/daily_flat_spikes_10_next_month.csv 30
+filter_forecast_horizon demo/out/daily_flat_spikes_10_forecasts.csv demo/out/daily_flat_spikes_10_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_flat_spikes_10_forecasts.csv demo/out/daily_flat_spikes_10_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_flat_spikes_10_next_month.csv \
   --date-column PeriodStart --value-column Cost \
@@ -184,16 +183,15 @@ Narration: “Same baseline, but spikes are twice as large.”
 python demo/generate_series.py --pattern flat --granularity daily --periods 365 \
   --baseline 100 --noise 0.0 --out demo/input/daily_flat_20_base.csv
 
-python demo/add_spikes.py --input demo/input/daily_flat_20_base.csv \
-  --output demo/input/daily_flat_spikes_20.csv --max-pct 0.20 --prob 0.05
+add_spikes demo/input/daily_flat_20_base.csv demo/input/daily_flat_spikes_20.csv 0.20 0.05
 
 python forecast.py --input demo/input/daily_flat_spikes_20.csv \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_flat_spikes_20_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_20_forecasts.csv --output demo/out/daily_flat_spikes_20_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_20_forecasts.csv --output demo/out/daily_flat_spikes_20_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_flat_spikes_20_forecasts.csv --output demo/out/daily_flat_spikes_20_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_flat_spikes_20_forecasts.csv demo/out/daily_flat_spikes_20_next_month.csv 30
+filter_forecast_horizon demo/out/daily_flat_spikes_20_forecasts.csv demo/out/daily_flat_spikes_20_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_flat_spikes_20_forecasts.csv demo/out/daily_flat_spikes_20_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_flat_spikes_20_next_month.csv \
   --date-column PeriodStart --value-column Cost \
@@ -223,16 +221,15 @@ Narration: “Combine growth trend with moderate spikes—common FinOps scenario
 python demo/generate_series.py --pattern upward_trend --granularity daily --periods 365 \
   --baseline 100 --trend 0.5 --noise 0.0 --out demo/input/daily_growth_10_base.csv
 
-python demo/add_spikes.py --input demo/input/daily_growth_10_base.csv \
-  --output demo/input/daily_growth_spikes_10.csv --max-pct 0.10 --prob 0.05
+add_spikes demo/input/daily_growth_10_base.csv demo/input/daily_growth_spikes_10.csv 0.10 0.05
 
 python forecast.py --input demo/input/daily_growth_spikes_10.csv \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_growth_spikes_10_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_10_forecasts.csv --output demo/out/daily_growth_spikes_10_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_10_forecasts.csv --output demo/out/daily_growth_spikes_10_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_10_forecasts.csv --output demo/out/daily_growth_spikes_10_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_growth_spikes_10_forecasts.csv demo/out/daily_growth_spikes_10_next_month.csv 30
+filter_forecast_horizon demo/out/daily_growth_spikes_10_forecasts.csv demo/out/daily_growth_spikes_10_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_growth_spikes_10_forecasts.csv demo/out/daily_growth_spikes_10_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_growth_spikes_10_next_month.csv \
   --date-column PeriodStart --value-column Cost \
@@ -262,16 +259,15 @@ Narration: “Stress test with large spikes on a rising baseline.”
 python demo/generate_series.py --pattern upward_trend --granularity daily --periods 365 \
   --baseline 100 --trend 0.5 --noise 0.0 --out demo/input/daily_growth_20_base.csv
 
-python demo/add_spikes.py --input demo/input/daily_growth_20_base.csv \
-  --output demo/input/daily_growth_spikes_20.csv --max-pct 0.20 --prob 0.05
+add_spikes demo/input/daily_growth_20_base.csv demo/input/daily_growth_spikes_20.csv 0.20 0.05
 
 python forecast.py --input demo/input/daily_growth_spikes_20.csv \
   --date-column PeriodStart --value-column Cost \
   --ensemble > demo/out/daily_growth_spikes_20_forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_20_forecasts.csv --output demo/out/daily_growth_spikes_20_next_month.csv --days 30
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_20_forecasts.csv --output demo/out/daily_growth_spikes_20_next_quarter.csv --days 90
-python demo/filter_forecast_horizon.py --input demo/out/daily_growth_spikes_20_forecasts.csv --output demo/out/daily_growth_spikes_20_next_year.csv --days 365
+filter_forecast_horizon demo/out/daily_growth_spikes_20_forecasts.csv demo/out/daily_growth_spikes_20_next_month.csv 30
+filter_forecast_horizon demo/out/daily_growth_spikes_20_forecasts.csv demo/out/daily_growth_spikes_20_next_quarter.csv 90
+filter_forecast_horizon demo/out/daily_growth_spikes_20_forecasts.csv demo/out/daily_growth_spikes_20_next_year.csv 365
 
 python demo/plot_forecasts.py --input demo/out/daily_growth_spikes_20_next_month.csv \
   --date-column PeriodStart --value-column Cost \
