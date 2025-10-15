@@ -1,6 +1,6 @@
 # demo tools
 
-Utilities for generating synthetic datasets, manipulating forecasts, and plotting results. These helper scripts support the [demo scenarios](./demo-scenarios) and [demo walkthrough](./demo-walkthrough) guides.
+Utilities for generating synthetic datasets, manipulating forecasts, and plotting results. These helper scripts support the [demo scenarios](./demo-scenarios) and can be complemented with the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/) for interactive exploration.
 
 ---
 

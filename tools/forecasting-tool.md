@@ -46,6 +46,8 @@ python forecast.py \
   --ensemble > forecasts.csv
 ```
 
+> **🎯 Try it interactively**: Use the [Forecast Demo UI](https://fcontrepois.github.io/finops-toolkit-ui/) to experiment with forecasting algorithms using your own data or explore built-in scenarios.
+
 ## pipe-first workflows (stdin/stdout)
 All demo tools are pipe-friendly, enabling chained workflows without temp files.
 
