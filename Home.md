@@ -5,28 +5,28 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 ---
 
 ## quick start
-- **new to the toolkit?** read the [foundation](./foundation/coding-standards) and [architecture](./architecture/command-architecture) guides.
-- **running forecasts?** jump to the [forecasting tool](./tools/forecasting-tool).
-- **need a demo?** start with the [demo overview](./demos/demo-overview) and follow the [demo walkthrough](./demos/demo-walkthrough).
+- **new to the toolkit?** read the [[coding-standards]] and [[command-architecture]] guides.
+- **running forecasts?** jump to the [[forecasting-tool]].
+- **need a demo?** start with the [[demo-overview]] and follow the [[demo-walkthrough]].
 
 ---
 
 ## contents
 ### foundation
-- [coding standards](./foundation/coding-standards)
+- [[coding-standards]]
 
 ### architecture
-- [command architecture](./architecture/command-architecture)
+- [[command-architecture]]
 
 ### tools
-- [forecasting tool](./tools/forecasting-tool)
+- [[forecasting-tool]]
 
 ### demos
-- [demo overview](./demos/demo-overview)
-- [demo scenarios](./demos/demo-scenarios)
-- [demo tools](./demos/demo-tools)
-- [generate series](./demos/generate-series)
-- [demo walkthrough](./demos/demo-walkthrough)
+- [[demo-overview]]
+- [[demo-scenarios]]
+- [[demo-tools]]
+- [[generate-series]]
+- [[demo-walkthrough]]
 
 ---
 
@@ -35,4 +35,4 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 - cross-page references point to related standards, tools, and demos.
 - all filenames are lowercase to align with GitHub Wiki conventions.
 
-> Contributions welcome—review the [coding standards](./foundation/coding-standards) before submitting updates.
+> Contributions welcome—review the [[coding-standards]] before submitting updates.
