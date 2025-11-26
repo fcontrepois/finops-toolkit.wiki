@@ -36,6 +36,6 @@ bash aws/anomaly_detection_forecast.sh --threshold 10 --granularity daily --metr
 - Maintain consistent granularity between cost data and forecasts
 
 #### See Also
-- Forecasting Tool: generate the forecast inputs
-- Cost and Usage Tool: produce the base cost time series
-- Budget Analysis Tool: assess impact on budgets
+- [Forecasting Tool](forecasting-tool): generate the forecast inputs
+- [Cost and Usage Tool](cost-and-usage-tool): produce the base cost time series
+- [Budget Analysis Tool](budget-analysis-tool): assess impact on budgets

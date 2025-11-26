@@ -473,4 +473,4 @@ if __name__ == "__main__":
 ## see also
 - [command architecture](../architecture/command-architecture)
 - [forecasting tool](../tools/forecasting-tool)
-- [demo overview](../demos/demo-overview)
+- [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo)

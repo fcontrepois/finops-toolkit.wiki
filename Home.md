@@ -5,24 +5,24 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 ---
 
 ## quick start
-- **new to the toolkit?** read the [[coding-standards]] and [[command-architecture]] guides.
-- **running forecasts?** jump to the [[forecasting-tool]].
-- **need a demo?** start with the [[demo-overview]] and try the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit-ui/).
+- **new to the toolkit?** read the [coding standards](foundation/coding-standards) and [command architecture](architecture/command-architecture) guides.
+- **running forecasts?** jump to the [forecasting tool](tools/forecasting-tool).
+- **need a demo?** try the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) or read the [demo overview](demos/demo-overview).
 
 ---
 
 ## contents
 ### foundation
-- [[coding-standards]]
+- [coding standards](foundation/coding-standards)
 
 ### architecture
-- [[command-architecture]]
+- [command architecture](architecture/command-architecture)
 
 ### tools
-- [[cost-and-usage-tool]]
-- [[forecasting-tool]]
-- [[budget-analysis-tool]]
-- [[anomaly-detection-forecast-tool]]
+- [cost and usage tool](tools/cost-and-usage-tool)
+- [forecasting tool](tools/forecasting-tool)
+- [budget analysis tool](tools/budget-analysis-tool)
+- [anomaly detection forecast tool](tools/anomaly-detection-forecast-tool)
 
 ### interactive tools
 - [Home](https://fcontrepois.github.io/finops-toolkit-ui/) - Main FinOps Toolkit interface
@@ -37,4 +37,4 @@ The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomal
 - cross-page references point to related standards, tools, and demos.
 - all filenames are lowercase to align with GitHub Wiki conventions.
 
-> Contributions welcome—review the [[coding-standards]] before submitting updates.
+> Contributions welcome—review the [coding standards](foundation/coding-standards) before submitting updates.

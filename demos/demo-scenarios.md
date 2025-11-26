@@ -6,7 +6,7 @@ Forecast demo scenarios (daily inputs across one year) with reproducible command
 - date column: `PeriodStart`
 - value column: `Cost`
 
-> **Tip:** Combine with [forecasting tool](../tools/forecasting-tool) and the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/) for interactive exploration.
+> **Tip:** Try the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) or combine with the [forecasting tool](../tools/forecasting-tool) for command-line workflows.
 
 ---
 
@@ -260,4 +260,4 @@ python demo/plot_forecasts.py --input demo/out/daily_growth_spikes_20_next_year.
 - install optional dependencies to populate `arima`/`sarima` and other columns (`pip install statsmodels`).
 - `add_spikes` uses a deterministic seed for reproducibility.
 - neural prophet may revert to constant predictions on flat series, emitting `[neuralprophet-constant]` in stderr.
-- combine with the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/) for interactive exploration.
+- try the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) for interactive exploration.

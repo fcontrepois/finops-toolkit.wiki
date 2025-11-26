@@ -48,6 +48,6 @@ python aws/budget_analysis.py --budget-name "Test-Budget" --output-format json
 - Combine with forecasting to anticipate overages
 
 #### See Also
-- Cost and Usage Tool: produce input for analysis
-- Forecasting Tool: predict spend and compare to budgets
-- Anomaly Detection (Forecast): detect unusual forecast shifts
+- [Cost and Usage Tool](cost-and-usage-tool): produce input for analysis
+- [Forecasting Tool](forecasting-tool): predict spend and compare to budgets
+- [Anomaly Detection (Forecast)](anomaly-detection-forecast-tool): detect unusual forecast shifts

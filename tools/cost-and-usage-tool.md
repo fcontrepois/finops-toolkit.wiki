@@ -53,6 +53,6 @@ python aws/cost_and_usage.py --granularity monthly --group SERVICE --output-form
 - Pipe directly into forecasting or budget analysis tools
 
 #### See Also
-- Forecasting Tool: forecasting future spend
-- Budget Analysis Tool: compare actuals to budgets
-- Anomaly Detection (Forecast): flag suspicious jumps in forecasts
+- [Forecasting Tool](forecasting-tool): forecasting future spend
+- [Budget Analysis Tool](budget-analysis-tool): compare actuals to budgets
+- [Anomaly Detection (Forecast)](anomaly-detection-forecast-tool): flag suspicious jumps in forecasts

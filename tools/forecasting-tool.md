@@ -2,7 +2,7 @@
 
 `forecast.py` provides a unified interface for multiple forecasting algorithms, from simple moving averages to neural network models. It is purpose-built for FinOps workloads but applies to any time series data that fits the toolkit standards.
 
-> **Related content:** review [coding standards](../foundation/coding-standards) for implementation details, [command architecture](../architecture/command-architecture) for composition patterns, and the [demo overview](../demos/demo-overview) to see end-to-end workflows.
+> **Related content:** review [coding standards](../foundation/coding-standards) for implementation details, [command architecture](../architecture/command-architecture) for composition patterns, and the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) to see end-to-end workflows.
 
 ---
 
@@ -46,7 +46,7 @@ python forecast.py \
   --ensemble > forecasts.csv
 ```
 
-> **🎯 Try it interactively**: Use the [Forecast Demo UI](https://fcontrepois.github.io/finops-toolkit-ui/) to experiment with forecasting algorithms using your own data or explore built-in scenarios.
+> **🎯 Try it interactively**: Use the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) to experiment with forecasting algorithms using your own data or explore built-in scenarios.
 
 ## pipe-first workflows (stdin/stdout)
 All demo tools are pipe-friendly, enabling chained workflows without temp files.
@@ -255,4 +255,4 @@ result = forecast_time_series(
 ## see also
 - [coding standards](../foundation/coding-standards)
 - [command architecture](../architecture/command-architecture)
-- [demo overview](../demos/demo-overview)
+- [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo)

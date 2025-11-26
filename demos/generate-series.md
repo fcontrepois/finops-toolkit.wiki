@@ -99,6 +99,7 @@ python forecast.py --input demo/input/daily_flat.csv \
 - integrate with [demo scenarios](./demo-scenarios) for end-to-end reproductions.
 
 ## see also
+- [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo): interactive walkthrough
 - [demo overview](./demo-overview)
 - [demo tools](./demo-tools)
 - [demo scenarios](./demo-scenarios)

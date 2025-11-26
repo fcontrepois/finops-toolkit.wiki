@@ -2,7 +2,7 @@
 
 The FinOps Toolkit demo suite showcases forecasting workflows from synthetic data generation to visualization. Use these pages as a guide for running scripted demos, reproducing datasets, or adapting scenarios for workshops.
 
-> **Start here** if you want the story-first script. Jump to the [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/) for an interactive experience, or [demo scenarios](./demo-scenarios) for copy-paste reproduction steps.
+> **Start here** if you want the story-first script. Jump to the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) for an interactive experience, or [demo scenarios](./demo-scenarios) for copy-paste reproduction steps.
 
 ---
 
@@ -21,7 +21,7 @@ The FinOps Toolkit demo suite showcases forecasting workflows from synthetic dat
 - offer reference scripts for live demos or recorded walkthroughs.
 
 ## interactive demo
-> **🎯 Try it now**: Visit the [Forecast Demo UI](https://fcontrepois.github.io/finops-toolkit-ui/) for an interactive experience with your own data or explore the built-in scenarios.
+> **🎯 Try it now**: Visit the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) for an interactive experience with your own data or explore the built-in scenarios.
 
 ## toolchain at a glance
 | asset | description | doc |
@@ -46,8 +46,8 @@ The FinOps Toolkit demo suite showcases forecasting workflows from synthetic dat
 - watch stderr for warning tags like `[neuralprophet-missing]`.
 
 ## resources
+- [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo): interactive walkthrough with all scenarios
 - [demo scenarios](./demo-scenarios): reproducible command sets per scenario.
 - [demo tools](./demo-tools): detailed CLI parameters for helper scripts.
 - [generate series](./generate-series): deep dive on the synthetic data generator.
-- [FinOps Toolkit UI](https://fcontrepois.github.io/finops-toolkit/): interactive experience with your own data.
 - [forecasting tool](../tools/forecasting-tool): full CLI documentation.
