@@ -2,7 +2,7 @@
 
 The FinOps Toolkit treats every CLI command as a standalone building block that composes cleanly with Unix pipelines. This page maps the architectural principles, command categories, and workflow patterns that keep the toolkit cohesive.
 
-> **Looking for standards?** Start with [coding standards](../foundation/coding-standards). Want to see the patterns applied? Check the [forecasting tool](../tools/forecasting-tool) and the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo).
+> **Looking for standards?** Start with [coding standards](coding-standards). Want to see the patterns applied? Check the [forecasting tool](forecasting-tool) and the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo).
 
 ---
 
@@ -399,6 +399,6 @@ Design commands to integrate with:
 - maintain backward compatibility when possible.
 
 ## see also
-- [coding standards](../foundation/coding-standards)
-- [forecasting tool](../tools/forecasting-tool)
+- [coding standards](coding-standards)
+- [forecasting tool](forecasting-tool)
 - [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo)

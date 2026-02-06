@@ -2,7 +2,7 @@
 
 The FinOps Toolkit embraces a command-line-first mindset modeled after mature CLI ecosystems. Use this page as the canonical reference before shipping or reviewing any command.
 
-> Looking for complementary topics? Visit [command architecture](../architecture/command-architecture) for design patterns and [forecasting tool](../tools/forecasting-tool) to see the standards in action.
+> Looking for complementary topics? Visit [command architecture](command-architecture) for design patterns and [forecasting tool](forecasting-tool) to see the standards in action.
 
 ---
 
@@ -471,6 +471,6 @@ if __name__ == "__main__":
 ```
 
 ## see also
-- [command architecture](../architecture/command-architecture)
-- [forecasting tool](../tools/forecasting-tool)
+- [command architecture](command-architecture)
+- [forecasting tool](forecasting-tool)
 - [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo)

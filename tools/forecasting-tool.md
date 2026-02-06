@@ -2,7 +2,7 @@
 
 `forecast.py` provides a unified interface for multiple forecasting algorithms, from simple moving averages to neural network models. It is purpose-built for FinOps workloads but applies to any time series data that fits the toolkit standards.
 
-> **Related content:** review [coding standards](../foundation/coding-standards) for implementation details, [command architecture](../architecture/command-architecture) for composition patterns, and the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) to see end-to-end workflows.
+> **Related content:** review [coding standards](coding-standards) for implementation details, [command architecture](command-architecture) for composition patterns, and the [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) to see end-to-end workflows.
 
 ---
 
@@ -273,6 +273,6 @@ result = forecast_time_series(
 ```
 
 ## see also
-- [coding standards](../foundation/coding-standards)
-- [command architecture](../architecture/command-architecture)
+- [coding standards](coding-standards)
+- [command architecture](command-architecture)
 - [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo)

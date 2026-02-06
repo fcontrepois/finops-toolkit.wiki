@@ -6,7 +6,7 @@ Forecast demo scenarios (daily inputs across one year) with reproducible command
 - date column: `PeriodStart`
 - value column: `Cost`
 
-> **Tip:** Try the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) or combine with the [forecasting tool](../tools/forecasting-tool) for command-line workflows.
+> **Tip:** Try the interactive [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo) or combine with the [forecasting tool](forecasting-tool) for command-line workflows.
 
 ---
 

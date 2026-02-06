@@ -96,11 +96,11 @@ python forecast.py --input demo/input/daily_flat.csv \
 ## notes
 - deterministic RNG ensures reproducibility for tests and demos.
 - values are clamped to avoid negative costs.
-- integrate with [demo scenarios](./demo-scenarios) for end-to-end reproductions.
+- integrate with [demo scenarios](demo-scenarios) for end-to-end reproductions.
 
 ## see also
 - [Forecast Demo](https://fcontrepois.github.io/finops-toolkit-ui/forecast-demo): interactive walkthrough
-- [demo overview](./demo-overview)
-- [demo tools](./demo-tools)
-- [demo scenarios](./demo-scenarios)
-- [forecasting tool](../tools/forecasting-tool)
+- [demo overview](demo-overview)
+- [demo tools](demo-tools)
+- [demo scenarios](demo-scenarios)
+- [forecasting tool](forecasting-tool)
