@@ -1,4 +1,4 @@
-# finops toolkit wiki
+# finops toolkit wiki v1
 
 The FinOps Toolkit delivers composable CLI commands for cost forecasting, anomaly detection, and reporting. This wiki documents the standards, architecture, tools, and demo workflows that keep the project consistent.
 
