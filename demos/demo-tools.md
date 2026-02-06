@@ -19,7 +19,11 @@ Utilities for generating synthetic datasets, manipulating forecasts, and plottin
 | tool | purpose | input | output |
 | --- | --- | --- | --- |
 | `generate_series.py` | synthetic time series generator | CLI parameters | CSV with dates/values |
+| `add_seasonality.py` | apply monthly multiplicative seasonality | CSV | seasonally adjusted CSV |
 | `add_spikes.py` | inject random bounded spikes | CSV | spiked CSV |
+| `add_step_change.py` | apply permanent step changes | CSV | shifted CSV |
+| `add_spike.py` | add fixed-duration positive spikes | CSV | bumped CSV |
+| `add_deep.py` | add fixed-duration negative deeps | CSV | dipped CSV |
 | `filter_forecast_horizon.py` | extract time-limited forecasts | CSV | trimmed CSV |
 | `plot_forecasts.py` | visualize actuals vs forecasts | CSV | PNG plot |
 
@@ -30,11 +34,11 @@ Create deterministic CSV datasets for demos and tests.
 
 ### usage
 ```bash
-python demo/generate_series.py [OPTIONS] --out OUTPUT.csv
+python tools/generate_series.py [OPTIONS] --out OUTPUT.csv
 ```
 
 ### required
-- `--pattern` (flat, upward_trend, downward_trend, seasonal, step_change, spike)
+- `--pattern` (flat, upward_trend, downward_trend, step_change, spike)
 - `--granularity` (daily, monthly)
 - `--out` path to write CSV
 
@@ -43,7 +47,6 @@ python demo/generate_series.py [OPTIONS] --out OUTPUT.csv
 - `--baseline` base value (default 100)
 - `--noise` multiplicative noise 0–1 (default 0.05)
 - `--trend` per-period delta
-- `--season-length` and `--amplitude`
 - `--step-index`/`--step-size` for `step_change`
 - `--spike-index`/`--spike-size` for `spike`
 - `--date-column`, `--value-column`
@@ -52,13 +55,13 @@ python demo/generate_series.py [OPTIONS] --out OUTPUT.csv
 ### examples
 ```bash
 # flat, no noise
-a python demo/generate_series.py --pattern flat --granularity daily --periods 365 \
+python tools/generate_series.py --pattern flat --granularity daily --periods 365 \
   --baseline 100 --noise 0.0 --out demo/input/daily_flat.csv
 
-# seasonal growth
-python demo/generate_series.py --pattern seasonal --granularity monthly --periods 36 \
-  --baseline 1000 --trend 10 --season-length 12 --amplitude 200 --noise 0.1 \
-  --out demo/input/monthly_seasonal.csv
+# upward trend
+python tools/generate_series.py --pattern upward_trend --granularity monthly --periods 36 \
+  --baseline 1000 --trend 10 --noise 0.1 \
+  --out demo/input/monthly_upward.csv
 ```
 
 > deterministic randomness ensures reproducibility; values are clamped non-negative.
@@ -70,7 +73,7 @@ Add positive spikes bounded by probability and magnitude.
 
 ### usage
 ```bash
-python demo/add_spikes.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
+python tools/add_spikes.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
 ```
 
 ### parameters
@@ -81,11 +84,11 @@ python demo/add_spikes.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
 
 ### examples
 ```bash
-python demo/add_spikes.py --input demo/input/daily_flat.csv \
+python tools/add_spikes.py --input demo/input/daily_flat.csv \
   --output demo/input/daily_flat_spikes.csv \
   --max-pct 0.10 --prob 0.05
 
-python demo/add_spikes.py --input demo/input/daily_growth.csv \
+python tools/add_spikes.py --input demo/input/daily_growth.csv \
   --output demo/input/daily_growth_spikes.csv \
   --max-pct 0.20 --prob 0.10
 ```
@@ -100,9 +103,114 @@ python demo/add_spikes.py --input demo/input/daily_growth.csv \
 ## filter_forecast_horizon.py
 Slice forecast results to a defined horizon.
 
+---
+
+## add_seasonality.py
+Apply month-based multiplicative seasonality profiles to a CSV.
+
 ### usage
 ```bash
-python demo/filter_forecast_horizon.py --input INPUT.csv --output OUTPUT.csv --days N
+python tools/add_seasonality.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
+```
+
+### parameters
+- `--preset` seasonality profile (`toys`, `holidays`)
+- `--factors` custom comma-separated 12-tuple of monthly multipliers
+- `--date-column`, `--value-column`
+
+### examples
+```bash
+python tools/add_seasonality.py --input demo/input/monthly_flat.csv \
+  --output demo/input/monthly_flat_toys.csv \
+  --preset toys
+
+python tools/add_seasonality.py --input demo/input/monthly_flat.csv \
+  --output demo/input/monthly_flat_custom.csv \
+  --factors 1.0,1.05,1.02,0.98,0.95,0.97,1.00,1.10,1.03,1.05,1.20,1.30
+```
+
+---
+
+## add_step_change.py
+Apply permanent step changes from a given date onward.
+
+### usage
+```bash
+python tools/add_step_change.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
+```
+
+### parameters
+- `--start-date` where the step change begins
+- `--pct` fractional change (e.g., 0.5 = +50%, -0.2 = -20%)
+- `--value` absolute additive change (positive or negative)
+- `--date-column`, `--value-column`
+
+### examples
+```bash
+# +50% from May 1 onward
+python tools/add_step_change.py --input demo/input/daily_flat.csv \
+  --output demo/input/daily_flat_step_up.csv \
+  --start-date 2025-05-01 --pct 0.5
+
+# -20 units from June 15 onward
+python tools/add_step_change.py --input demo/input/daily_flat.csv \
+  --output demo/input/daily_flat_step_down.csv \
+  --start-date 2025-06-15 --value -20
+```
+
+---
+
+## add_spike.py
+Add a deterministic fixed-duration positive spike.
+
+### usage
+```bash
+python tools/add_spike.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
+```
+
+### parameters
+- `--start-date` where the spike begins
+- `--length` number of periods to keep the spike applied
+- `--pct` positive fractional change (e.g., 0.5 = +50%)
+- `--value` positive additive change
+- `--date-column`, `--value-column`
+
+### examples
+```bash
+# +50% for a 4-day marketing campaign
+python tools/add_spike.py --input demo/input/daily_flat.csv \
+  --output demo/input/daily_flat_marketing_bump.csv \
+  --start-date 2025-05-01 --length 4 --pct 0.5
+```
+
+---
+
+## add_deep.py
+Add a deterministic fixed-duration negative deep (dip).
+
+### usage
+```bash
+python tools/add_deep.py --input INPUT.csv --output OUTPUT.csv [OPTIONS]
+```
+
+### parameters
+- `--start-date` where the deep begins
+- `--length` number of periods to keep the deep applied
+- `--pct` positive fractional change (e.g., 0.3 = -30%)
+- `--value` positive additive change to subtract
+- `--date-column`, `--value-column`
+
+### examples
+```bash
+# -30% for a 3-day outage
+python tools/add_deep.py --input demo/input/daily_flat.csv \
+  --output demo/input/daily_flat_outage.csv \
+  --start-date 2025-05-01 --length 3 --pct 0.3
+```
+
+### usage
+```bash
+python tools/filter_forecast_horizon.py --input INPUT.csv --output OUTPUT.csv --days N
 ```
 
 ### parameters
@@ -111,10 +219,10 @@ python demo/filter_forecast_horizon.py --input INPUT.csv --output OUTPUT.csv --d
 
 ### examples
 ```bash
-python demo/filter_forecast_horizon.py --input demo/out/forecasts.csv \
+python tools/filter_forecast_horizon.py --input demo/out/forecasts.csv \
   --output demo/out/next_month.csv --days 30
 
-python demo/filter_forecast_horizon.py --input demo/out/forecasts.csv \
+python tools/filter_forecast_horizon.py --input demo/out/forecasts.csv \
   --output demo/out/next_year.csv --days 365
 ```
 
@@ -164,17 +272,17 @@ python demo/plot_forecasts.py --input demo/out/forecasts.csv \
 ## workflow examples
 ### complete demo
 ```bash
-python demo/generate_series.py --pattern flat --granularity daily --periods 365 \
+python tools/generate_series.py --pattern flat --granularity daily --periods 365 \
   --baseline 100 --noise 0.0 --out demo/input/daily_flat.csv
 
-python demo/add_spikes.py --input demo/input/daily_flat.csv \
+python tools/add_spikes.py --input demo/input/daily_flat.csv \
   --output demo/input/daily_flat_spikes.csv --max-pct 0.10 --prob 0.05
 
 python forecast.py --input demo/input/daily_flat_spikes.csv \
   --date-column PeriodStart --value-column Cost --ensemble \
   > demo/out/forecasts.csv
 
-python demo/filter_forecast_horizon.py --input demo/out/forecasts.csv \
+python tools/filter_forecast_horizon.py --input demo/out/forecasts.csv \
   --output demo/out/next_month.csv --days 30
 
 python demo/plot_forecasts.py --input demo/out/next_month.csv \

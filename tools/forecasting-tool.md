@@ -53,29 +53,49 @@ All demo tools are pipe-friendly, enabling chained workflows without temp files.
 
 ### daily flat + toys seasonality → forecast
 ```bash
-python demo/generate_series.py \
+python tools/generate_series.py \
   --pattern flat --granularity daily --periods 365 --baseline 100 --noise 0.0 \
-| python demo/add_seasonality.py --preset toys \
+| python tools/add_seasonality.py --preset toys \
 | python forecast.py --date-column PeriodStart --value-column Cost --ensemble \
 > forecasts_flat_toys.csv
 ```
 
 ### daily growth + holidays seasonality → forecast
 ```bash
-python demo/generate_series.py \
+python tools/generate_series.py \
   --pattern upward_trend --granularity daily --periods 365 --baseline 100 --trend 0.5 --noise 0.0 \
-| python demo/add_seasonality.py --preset holidays \
+| python tools/add_seasonality.py --preset holidays \
 | python forecast.py --date-column PeriodStart --value-column Cost --ensemble \
 > forecasts_growth_holidays.csv
 ```
 
-### add spikes inline
+### add spikes inline (random)
 ```bash
-python demo/generate_series.py \
+python tools/generate_series.py \
   --pattern flat --granularity daily --periods 365 --baseline 10 --noise 0.0 \
-| python demo/add_spikes.py --max-pct 0.10 --prob 0.05 \
+| python tools/add_spikes.py --max-pct 0.10 --prob 0.05 \
 | python forecast.py --date-column PeriodStart --value-column Cost --ensemble \
 > forecasts_flat_spikes_10.csv
+```
+
+### fixed-duration marketing bump → forecast
+```bash
+python tools/generate_series.py \
+  --pattern flat --granularity daily --periods 365 --baseline 100 --noise 0.0 \
+| python tools/add_spike.py \
+  --start-date 2025-05-01 --length 4 --pct 0.5 \
+| python forecast.py --date-column PeriodStart --value-column Cost --ensemble \
+> forecasts_flat_marketing_bump.csv
+```
+
+### fixed-duration outage / savings deep → forecast
+```bash
+python tools/generate_series.py \
+  --pattern flat --granularity daily --periods 365 --baseline 100 --noise 0.0 \
+| python tools/add_deep.py \
+  --start-date 2025-05-01 --length 3 --pct 0.3 \
+| python forecast.py --date-column PeriodStart --value-column Cost --ensemble \
+> forecasts_flat_outage_deep.csv
 ```
 
 > **Note:** omit `--input/--output/--out` to rely on stdin/stdout. Commands such as `aws/cost_and_usage.py` and `aws/budget_analysis.py` already honor the streaming pattern.
